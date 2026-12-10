@@ -2549,7 +2549,7 @@ impl eframe::App for YadawApp {
                         self.show_close_confirmation = false;
                         self.project_manager.mark_clean();
 
-                        std::process::exit(0);
+                        ctx.send_viewport_cmd(egui::ViewportCommand::Close);
                     }
 
                     if ui.button("Cancel").clicked() {
